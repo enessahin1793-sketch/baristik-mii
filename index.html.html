@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle mrL9kfvo</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Barıştık mı güzel kızım?</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    position: relative; /* mobil için önemli */
+  }
+  h1 {
+    margin-bottom: 30px;
+  }
+  button {
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 15px 30px;
+    margin: 10px;
+    transition: all 0.3s ease;
+  }
+  #evet {
+    background-color: #4CAF50;
+    color: white;
+    font-size: 24px;
+  }
+  #hayir {
+    background-color: #f44336;
+    color: white;
+    position: absolute;
+  }
+  .heart {
+    position: fixed;
+    font-size: 24px;
+    animation: fall 3s linear forwards;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1 id="question">Barıştık mı güzel kızım? 💖</h1>
+  <button id="evet">Evet</button>
+  <button id="hayir">Hayır</button>
+</div>
+
+<script>
+  let evetSize = 24;
+  let hayirSize = 20;
+  let hayirClicks = 0;
+
+  const evetBtn = document.getElementById("evet");
+  const hayirBtn = document.getElementById("hayir");
+  const question = document.getElementById("question");
+
+  // 👇 HEM PC HEM TELEFON İÇİN KAÇMA FONKSİYONU
+  function kacir() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+    hayirBtn.style.left = x + "px";
+    hayirBtn.style.top = y + "px";
+  }
+
+  hayirBtn.addEventListener("mouseenter", kacir); // bilgisayar
+  hayirBtn.addEventListener("touchstart", kacir); // telefon
+
+  hayirBtn.addEventListener("click", () => {
+    hayirClicks++;
+    evetSize += 6;
+    hayirSize -= 4;
+
+    evetBtn.style.fontSize = evetSize + "px";
+    hayirBtn.style.fontSize = Math.max(hayirSize, 8) + "px";
+    question.innerText = "Barıştık mı güzel kızım? 💖";
+
+    if (hayirClicks >= 5) {
+      hayirBtn.style.display = "none";
+    }
+  });
+
+  evetBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        height:100vh;
+        background:#ff9a9e;
+        text-align:center;
+        font-family:Arial;">
+        <h1>💞 Barıştık 💞</h1>
+      </div>`;
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = "-20px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }, 200);
+  });
+</script>
+
+</body>
+</html>
+
+  <script>
+    
+  </script>
+</body>
+</html>
